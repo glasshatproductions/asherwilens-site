@@ -933,3 +933,6 @@ h1.intro-title{font-size:clamp(23px,6.9vw,66.24px);line-height:1.06;margin-top:1
 
 /* TurboChef hero video: left-aligned like the other case heroes */
 .cs-hero .video-embed{margin-left:0;margin-right:auto}
+
+/* Work grid: if the last row has only two cards, they split the full width */
+@media (min-width:821px){.g-work .card:nth-child(3n+1):nth-last-child(2),.g-work .card:nth-child(3n+1):nth-last-child(2)+.card{grid-column:span 3}}
