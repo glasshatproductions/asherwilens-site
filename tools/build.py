@@ -28,7 +28,11 @@ TAGLINES_HTML = ('<p class="taglines" aria-label="' + ' / '.join(TAGLINES) + '">
 # Change this one line if the site moves to its own domain.
 SITE_URL = 'https://asherwilens.com/'
 
+HIDDEN_PAGES = {'brown-co.html'}   # built and reachable by direct link, but unlisted and noindexed. Remove a page from this set to bring it back.
+
 def page(fname, title, desc, body, current='', og='thumb-synth-city', head_extra='', scripts_extra=''):
+    if fname in HIDDEN_PAGES:
+        head_extra = '\n<meta name="robots" content="noindex">' + head_extra
     def nav(href, label, key):
         cur = ' aria-current="page"' if key == current else ''
         return f'<a href="{href}"{cur}>{label}</a>'
@@ -331,6 +335,8 @@ def credits_html(fname):
 
 def case(fname, name, tags, lede, intro, hero, hero_alt, sections, nxt, nxt_name, desc):
     nxt, nxt_name = NEXT.get(fname, (nxt, nxt_name))
+    while nxt in HIDDEN_PAGES and fname not in HIDDEN_PAGES:
+        nxt, nxt_name = NEXT[nxt]
     split = ''
     phone_open = ''
     if hero == 'moments:':
@@ -398,6 +404,7 @@ work = [
     ('synth-city.html', 'thumb-synth-city', 'Synth City', 'The future ran out of rarity.', 'Integrated campaign · Premier Gem'),
 
     ('brown-co.html', 'thumb-brown-co-v2', 'Brown &amp; Co.', 'Love looks different in every light.', 'Retail experience · Pitch'),]
+work = [w for w in work if w[0] not in HIDDEN_PAGES]
 SHOW_FEATURE = False   # True puts Synth City back as the large featured piece above the grid
 cards = ''.join(f'''<a class="card" href="{h}"><div class="frame"><img src="images/{im}.jpg" alt="{n}: {line}" loading="lazy"></div>
 <div class="card-title"><h3>{n}</h3></div><p class="card-line">{line}</p><p class="card-tag">{tag}</p></a>''' for k, (h, im, n, line, tag) in enumerate(work)
