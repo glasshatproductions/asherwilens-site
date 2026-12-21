@@ -437,7 +437,7 @@ feature_html = (f'''<div class="wrap">
 </div>''' if SHOW_FEATURE else '')
 home = f'''<section class="intro"><div class="wrap">
 <p class="eyebrow">Asher Wilens</p>
-<h1 class="display intro-title"><span class="nw">Art Director</span></h1>
+<h1 class="display intro-title"><span class="nw">Senior Art Director</span></h1>
 <p class="intro-copy">I develop campaigns, experiences and products that bring brands into people&#39;s lives in unexpected ways. Part traditional advertising. Part emerging technology. Always idea-first.</p>
 <p class="intro-line">Concepts. Campaigns. Experiences. Inventions.</p>
 </div></section>
@@ -451,8 +451,8 @@ home = f'''<section class="intro"><div class="wrap">
 <div class="lab-pvs">{lab_cards}</div>
 </div></section>
 {about}'''
-page('index.html', 'Asher Wilens | Art Director',
-     'Portfolio of Asher Wilens, an advertising art director creating integrated campaigns, brand experiences and inventive creative technology.', home, 'work')
+page('index.html', 'Asher Wilens | Senior Art Director',
+     'Portfolio of Asher Wilens, an advertising senior art director creating integrated campaigns, brand experiences and inventive creative technology.', home, 'work')
 
 # ---------- LAB ----------
 # Each invention is one dict. Media is framed 3:2 everywhere; per image:
