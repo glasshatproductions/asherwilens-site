@@ -740,7 +740,7 @@ def beat(title, line, text, content):
     return (f'<div class="beat"><div class="beat-head"><h3>{title}</h3><p class="beat-line">{line}</p></div>'
             f'<p class="body-copy">{text}</p>{content}</div>')
 
-sc_insight = insight_box('We can make more diamonds than ever. So what still feels special?', 'Welcome to 2187. Everything is perfect. Nothing is rare.')
+sc_insight = insight_box('We can make more diamonds than ever. So what still feels special?', 'To sell the real thing, show a future that lost it.')
 
 sc_path = ('<ol class="path" aria-label="How the campaign connects">'
            '<li>The films</li><li>synthcity.tv</li><li>Rarity Detector</li><li>Synth-Mate Lab</li>' + ('<li>Proposalmatic™</li>' if PM_LISTED else '') + '<li>The transmission</li><li>Premier Gem</li></ol>')
@@ -755,14 +755,13 @@ sc_pm = ('<div class="beat" id="proposalmatic"><div class="beat-head"><h3>PROPOS
          '<span class="series-note">A working engagement-ring vending machine from 2187. Pick a package, set the emotional response and keep the receipt.</span>'
          '<span class="btn">Try Proposalmatic™</span></span></a></div>')
 
-sc_series = ('<a class="series series-poster" href="' + EP1_URL + '" target="_blank" rel="noopener">'
-             '<span class="series-img"><img src="images/synth-series-detective.jpg" alt="Series key art: a detective in a dark suit at his desk turns a diamond ring under a lamp, a rain-streaked window full of flying cars and a neon Synth City sign behind him" width="896" height="1280" loading="lazy">'
-             '<span class="series-play" aria-hidden="true"></span></span>'
-             '<span class="series-meta"><span class="eyebrow">The series</span>'
+sc_series = ('<div class="series series-ep">'
+             '<div class="ep-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + EP1_URL.split('v=')[1] + '?rel=0" title="Synth City, episode 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+             '<div class="series-meta"><span class="eyebrow">The series · Episode 1</span>'
              '<span class="series-title">Six episodes. One detective.</span>'
              '<span class="series-body">A diamond detective works the cases the Bureau wants buried: natural stones it has officially erased. Every episode ends the same way. The story was synthetic. So was he.</span>'
              '<span class="series-note">Episodes release on YouTube as the campaign rolls out.</span>'
-             '<span class="btn">Watch episode 1 on YouTube</span></span></a>')
+             '<a class="text-link" href="' + EP1_URL + '" target="_blank" rel="noopener">Watch on YouTube →</a></div></div>')
 
 sc_end = ('<div class="endcard nowcard">'
           '<p class="endcard-small">Synthetic diamonds. Synthetic love. Synthetic everything.</p>'
@@ -811,14 +810,11 @@ sc_k9 = ('<div class="k9">'
                 [('k9-geologist','Low-light camera feed GEO-09: a geologist in a headlamp holds up a rough natural diamond, signal unstable, status critical','The thing that wasn&#39;t supposed to exist.'),
                  ('k9-scan','Synthetic Compliance Bureau scan: Natural origin detected. File K-9, unauthorized. Registry status: not found. Handling protocol: immediate seizure.','The Bureau&#39;s verdict.')])
          + '<div class="outlinks"><a class="text-link" href="https://synthcity.tv/kalahari">Follow the transmission: synthcity.tv/kalahari →</a></div>'
-         + '<div class="intercept"><p class="eyebrow">Optional · intercepted from 2187</p>'
-         + '<p class="intercept-title">Answer the transmission</p>'
-         + '<p class="intercept-note">A recorded call from 2187. Answer it if you like.</p>'
-         + live_phone('https://synthcity.tv/') + '</div></div>')
+         + '</div>')
 
 case('synth-city.html', 'Synth City', ['Premier Gem','Integrated campaign · Soft launch 2026','Creative Direction · Concept · Art Direction'],
      'The future didn&#39;t run out of diamonds. It ran out of rarity.',
-     'Six films, a state news network and interactive experiences, set in a world where everything can be manufactured. Except rarity. <span class="fine">Soft-launched in 2026; full rollout in development.</span>',
+     'Six films, a state news network and a working AI tool, set in the year 2187. <span class="fine">Soft-launched in 2026; full rollout in development.</span>',
      'trailer:' + TRAILER_URL + '|synth-poster-v2', 'Synth City campaign trailer',
      [section('01','The insight','', sc_insight),
 
@@ -844,10 +840,7 @@ case('synth-city.html', 'Synth City', ['Premier Gem','Integrated campaign · Sof
                      + '<div class="outlinks"><a class="text-link" href="https://synthcity.tv/rarity" target="_blank" rel="noopener">Try it: synthcity.tv/rarity →</a></div>')
               + beat('Synth-Mates','It replaces love.',
                      'Why stop at diamonds? The Bureau grows the people we fall in love with, then sells them like a 1950s dream.',
-                     rows([('sm-chambers-1950s','A 1950s couple in pink and tan, glossy and doll-like, stand in two glass growth chambers in an endless hall of chambers','Grown to order.'),
-                           ('sm-showroom','A smiling salesman presents rows of glass chambers holding synthetic bodies','The showroom.')],
-                          [('sm2-clonesworths-wide','A glossy 1950s couple wave beside a sign reading Meet the Clonesworths, a pink car and a mint-green house behind them','Meet the Clonesworths.'),
-                           ('sm2-dinner','The synthetic couple at a candlelit dinner in a 1950s kitchen','Dinner at six. Every night.')])
+                     rows(('small', [('sm2-clonesworths-wide','A glossy 1950s couple wave beside a sign reading Meet the Clonesworths, a pink car and a mint-green house behind them','Meet the Clonesworths.')]))
                      + '<div class="outlinks"><a class="text-link" href="https://syntheticbureau.com" target="_blank" rel="noopener">Enter the lab: syntheticbureau.com →</a></div>')
               + (sc_pm if PM_LISTED else '')),
 
@@ -862,8 +855,9 @@ case('synth-city.html', 'Synth City', ['Premier Gem','Integrated campaign · Sof
        '<img src="images/synth-hero.jpg" alt="Synth City: a crowd presses around a single rough natural diamond in a vitrine while workers sweep piles of synthetic diamonds off the floor" loading="lazy" width="1672" height="941">'
        '</section>'),
 
-      section('06','Back to now','',
-              '<div class="now">' + rows([('synth-now','Present day: a woman&#39;s hand with a natural diamond engagement ring resting on a sunlit kitchen table beside a coffee cup','')]) + sc_end + '</div>')],
+      ('<section class="cs-section sc-now"><div class="wrap"><div class="now">'
+       + rows([('synth-now','Present day: a woman&#39;s hand with a natural diamond engagement ring resting on a sunlit kitchen table beside a coffee cup','Back to now.')])
+       + sc_end + '</div></div></section>')],
      'desert-diamonds.html', 'Desert Diamonds', 'Synth City: the future didn&#39;t run out of diamonds. It ran out of rarity. An integrated campaign for Premier Gem.')
 
 

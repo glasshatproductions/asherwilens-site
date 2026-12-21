@@ -936,3 +936,14 @@ h1.intro-title{font-size:clamp(23px,6.9vw,66.24px);line-height:1.06;margin-top:1
 
 /* Work grid: if the last row has only two cards, they split the full width */
 @media (min-width:821px){.g-work .card:nth-child(3n+1):nth-last-child(2),.g-work .card:nth-child(3n+1):nth-last-child(2)+.card{grid-column:span 3}}
+
+/* Synth City refinements: full-width trailer, episode 1 embed, single ending beat */
+.pg-synth-city .wrap.trailer{max-width:var(--wrap)}
+.series.series-ep{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center}
+.ep-frame{position:relative;aspect-ratio:16/9;background:#05070a;overflow:hidden}
+.ep-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.series-ep .series-meta .text-link{margin-top:6px;align-self:flex-start}
+@media (max-width:760px){.series.series-ep{grid-template-columns:1fr}}
+.sc-culmination{padding-bottom:0}
+.sc-now.cs-section{padding-top:clamp(40px,5vw,64px)}
+.sc-now .now figure{margin-top:0}
