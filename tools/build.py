@@ -413,9 +413,9 @@ cards = ''.join(f'''<a class="card" href="{h}"><div class="frame"><img src="imag
 LAB_PREVIEW = [
     ('lab.html#orion', 'orion-m-06', 'Project Orion', 'Patented projection that turns any room into the screen.'),
     ('lab.html#harmony', 'harmony-v-04', 'Harmony Hat', 'A cap with synth keys built into the brim. A hat you can play.'),
-    ('lab.html#pinverse', 'pinverse-m-05', 'Pinverse Arcade', 'Type a world and AI turns it into a playable pinball table.'),
+    ('lab.html#pinverse', 'pinverse-ag-table', 'Pinverse Arcade', 'Type a world and AI turns it into a playable pinball table.'),
 ]
-LAB_PV_POS = {'riff-03': '78% 50%', 'harmony-v-04': '50% 38%', 'pinverse-m-05': '50% 42%'}   # crop focus per thumbnail
+LAB_PV_POS = {'riff-03': '78% 50%', 'harmony-v-04': '50% 38%', 'pinverse-ag-table': '50% 45%'}   # crop focus per thumbnail
 lab_cards = ''.join(f'''<a class="lab-pv" href="{h}"><div class="frame"><img src="images/{im}.jpg" alt="{n}" loading="lazy" style="object-position:{LAB_PV_POS.get(im, '50% 50%')}"></div><h3>{n}</h3><p>{d}</p></a>''' for h, im, n, d in LAB_PREVIEW)
 
 about = f'''<section class="section about-sec" id="about"><div class="wrap about-grid">
@@ -505,13 +505,15 @@ LAB = [
          src='images/lab-pinverse.jpg', w=1672, h=941,
          alt='The prompt haunted diner on Saturn becoming a playable pinball table on a phone',
          fit='cover', pos='58% 50%',
-         story=dict(w=768, h=1365, portrait=True, fit_m='contain', nocap=True,
-                    seq=dict(dir='images/pinverse-seq/', count=71, fps=12, w=450, h=800, beats=[0, 1.5, 4.5, 5.6, 5.85]),
+         story=dict(w=1182, h=1738, portrait=True, fit_m='contain',
+                    seq=dict(dir='images/pinverse-ag-seq/', count=140, fps=10, w=450, h=662, beats=[0, 0.5, 4.6, 6.1, 7.4, 13.8, 14.0]),
                     frames=[
-             ('pinverse-v-01', 'Pinverse Arcade on a phone: Create your pinball world, with the prompt A volcano island typed in and a Generate World button.', 'Type a world.', 'still'),
-             ('pinverse-m-04', 'Then you play it: a steel ball in play on the volcano table, lava ramps glowing.', 'Then you play it.'),
-             ('pinverse-m-05', 'The volcano erupts on the table as the ball hits the eruption target.', 'Eruption.'),
-             ('pinverse-v-03', 'The volcano table in play, a steel ball blazing off the lava bumper in a burst of fire.', 'Play it.', 'still'),
+             ('pinverse-ag-01', 'A Pinverse cabinet loaded with the Alien Golf Course table: a fairway and red flag under a ringed planet, the backbox reading Ready, pull the plunger.', 'Type a world: an alien golf course.', 'still'),
+             ('pinverse-ag-02', 'The Alien Golf Course table in play, the ball racing up a green-lit ramp past golf-ball bumpers.', 'Then play it.'),
+             ('pinverse-ag-03', 'Realm shot 3 of 3, In we go: light streaks pour down the table as the ball heads inside.', 'Hit the realm shot.'),
+             ('pinverse-ag-04', 'The table falls away into a tunnel: Inside its entrance, The Clubhouse Foyer.', 'In we go.'),
+             ('pinverse-ag-05', 'A second table inside the first: the Clubhouse Foyer, teal and brass under a glass ceiling.', 'A world inside the world.'),
+             ('pinverse-ag-06', 'Game over, final score 17,510, with a leaderboard for this world and buttons to play again, create another world, remix and share.', 'Share it. Remix it. Make another.', 'still'),
          ]),
          status='Live', link=('https://pinversearcade.com', 'pinversearcade.com')),
     dict(slug='incomparables', eyebrow='02 · Fine jewelry', name='INCOMPARABLES',
