@@ -506,9 +506,10 @@ LAB = [
          alt='The prompt haunted diner on Saturn becoming a playable pinball table on a phone',
          fit='cover', pos='58% 50%',
          story=dict(w=1182, h=1738, portrait=True, fit_m='contain',
-                    seq=dict(dir='images/pinverse-ag-seq/', count=140, fps=10, w=450, h=662, beats=[0, 0.5, 4.6, 6.1, 7.4, 13.8, 14.0]),
+                    seq=dict(dir='images/pinverse-ag-seq/', count=140, fps=10, w=450, h=662, beats=[0, 0.25, 0.5, 4.6, 6.1, 7.4, 13.8, 14.0]),
                     frames=[
-             ('pinverse-ag-01', 'A Pinverse cabinet loaded with the Alien Golf Course table: a fairway and red flag under a ringed planet, the backbox reading Ready, pull the plunger.', 'Type a world: an alien golf course.', 'still'),
+             ('pinverse-ag-prompt', 'Pinverse Arcade: Create your pinball world, with the prompt Alien golf course typed in and a Generate World button.', 'Type a world: an alien golf course.', 'still'),
+             ('pinverse-ag-table2', 'The generated Alien Golf Course table: a fairway and red flag under a ringed planet, golf-ball bumpers and green-lit ramps, under the line Then you play it.', 'Generated in seconds.', 'still'),
              ('pinverse-ag-02', 'The Alien Golf Course table in play, the ball racing up a green-lit ramp past golf-ball bumpers.', 'Then play it.'),
              ('pinverse-ag-03', 'Realm shot 3 of 3, In we go: light streaks pour down the table as the ball heads inside.', 'Hit the realm shot.'),
              ('pinverse-ag-04', 'The table falls away into a tunnel: Inside its entrance, The Clubhouse Foyer.', 'In we go.'),
